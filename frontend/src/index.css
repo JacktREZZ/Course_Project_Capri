@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cp-yellow: #fcee0c;
+  --color-cp-cyan: #00ffff;
+  --color-cp-cyan-dim: #03d8f3;
+  --color-cp-cyan-soft: #55ead4;
+  --color-cp-pink: #ff007a;
+  --color-cp-blood: #c5003c;
+  --color-cp-mint: #00ff9f;
+  --color-cp-bg: #07090e;
+  --color-cp-panel: #0a0e16;
+  --font-hud: "Rajdhani", "Segoe UI", sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, monospace;
+}
+
+@layer components {
+  .btn-primary {
+    @apply cursor-pointer border border-cp-pink bg-cp-blood px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-white hover:bg-cp-pink hover:text-black disabled:cursor-default disabled:opacity-40;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  }
+  .btn-ghost {
+    @apply cursor-pointer border border-cp-cyan-dim bg-transparent px-3 py-1.5 text-sm font-semibold uppercase tracking-[0.16em] text-cp-cyan hover:bg-cp-cyan/10 disabled:cursor-default disabled:opacity-40;
+  }
+  .btn-link {
+    @apply cursor-pointer font-hud text-xs font-semibold uppercase tracking-wider text-cp-cyan-soft/60 hover:text-cp-cyan disabled:cursor-default disabled:opacity-40;
+  }
+  .field {
+    @apply min-w-0 border border-cp-pink/40 bg-black/40 px-3 py-2 text-sm text-cp-cyan-soft outline-none placeholder:text-cp-cyan-soft/35 focus:border-cp-cyan;
+  }
+  .card {
+    @apply border border-cp-blood/50 bg-cp-panel/80 p-4;
+  }
+  /* still scrolls (wheel, touch, keyboard), just without the visible bar */
+  .scroll-hidden {
+    scrollbar-width: none;
+  }
+  .hud-label {
+    @apply font-hud text-[11px] font-semibold uppercase tracking-[0.28em] text-cp-pink;
+  }
+  .convo-row {
+    @apply relative flex cursor-pointer items-center justify-between gap-2 border border-cp-blood/70 bg-black/25 py-2.5 pl-4 pr-2 text-sm uppercase tracking-wide text-cp-pink;
+  }
+  .convo-row::before {
+    content: "";
+    @apply absolute top-0 bottom-0 left-0 w-1.5 bg-cp-blood;
+  }
+  .convo-row:hover {
+    @apply bg-cp-blood/20;
+  }
+  .convo-row-active {
+    @apply border-cp-pink bg-cp-blood font-semibold text-white;
+  }
+  .convo-row-active::before {
+    @apply bg-cp-pink;
+  }
+  .bubble-in {
+    @apply max-w-[78%] border border-cp-yellow bg-black/35 px-3.5 py-2.5 text-[15px] leading-relaxed text-cp-yellow;
+  }
+  .bubble-out {
+    @apply max-w-full whitespace-pre-wrap break-words border border-cp-cyan bg-black/35 px-3.5 py-2.5 text-[15px] leading-relaxed text-cp-cyan;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color: #55ead4;
+  background:
+    radial-gradient(1200px 600px at 0% 0%, rgb(197 0 60 / 0.18), transparent 55%),
+    radial-gradient(900px 500px at 100% 100%, rgb(3 216 243 / 0.08), transparent 50%),
+    var(--color-cp-bg);
+  font-family: var(--font-mono);
+}
+
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgb(0 0 0 / 0.18) 3px
+  );
+  opacity: 0.35;
+}
+
+select option {
+  background: #0a0e16;
+  color: #55ead4;
+}
+
+/* Rendered Markdown */
+.md > :first-child { margin-top: 0; }
+.md > :last-child { margin-bottom: 0; }
+.md p, .md ul, .md ol, .md pre, .md table { margin: 0.6em 0; }
+.md ul { list-style: disc; padding-left: 1.4em; }
+.md ol { list-style: decimal; padding-left: 1.4em; }
+.md h1, .md h2, .md h3 { font-weight: 600; margin: 0.9em 0 0.4em; color: #fcee0c; }
+.md h1 { font-size: 1.25em; } .md h2 { font-size: 1.1em; } .md h3 { font-size: 1em; }
+.md code { background: rgb(0 255 255 / 0.08); padding: 1px 5px; color: #00ff9f; font-size: 0.9em; }
+.md pre { background: rgb(0 0 0 / 0.45); border: 1px solid rgb(3 216 243 / 0.35); padding: 10px 12px; overflow-x: auto; }
+.md pre code { background: none; padding: 0; }
+.md table { border-collapse: collapse; display: block; overflow-x: auto; }
+.md th, .md td { border: 1px solid rgb(252 238 12 / 0.35); padding: 4px 10px; }
+.md a { color: #00ffff; text-decoration: underline; }
+.md strong { color: #fee801; }
