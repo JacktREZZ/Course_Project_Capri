@@ -13,7 +13,7 @@ from app.main import app
 from app.services.notifier import TelegramChannel, build_notifier
 from app.services.telegram_notifier import TelegramNotifier
 
-TOKEN = "123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw"
+TOKEN = "123456789:TEST_TOKEN_NOT_REAL_xxxxxxxxxxxxx"
 
 
 def run(coro):

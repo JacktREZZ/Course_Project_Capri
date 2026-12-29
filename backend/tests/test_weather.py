@@ -331,7 +331,7 @@ def test_telegram_channel_sends_plain_message_when_title_is_empty():
         sent.update(json.loads(req.content))
         return httpx.Response(200, json={"ok": True, "result": {"message_id": 1}})
 
-    tn = TelegramNotifier("123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw", 42,
+    tn = TelegramNotifier("123456789:TEST_TOKEN_NOT_REAL_xxxxxxxxxxxxx", 42,
                           client=httpx.AsyncClient(transport=httpx.MockTransport(handler)), max_retries=0)
     run(TelegramChannel(tn).send("", "Cold one: 7–9°C. Umbrella from 12.00!"))
     assert sent["text"] == "Cold one: 7–9°C\\. Umbrella from 12\\.00\\!" and "🔔" not in sent["text"]

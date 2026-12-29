@@ -13,7 +13,7 @@ from app.services.telegram_notifier import (
     TelegramRateLimitError, TelegramRequestError, escape_markdown_v2, split_message,
 )
 
-TOKEN = "123456789:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw"
+TOKEN = "123456789:TEST_TOKEN_NOT_REAL_xxxxxxxxxxxxx"
 OK = lambda mid=1: httpx.Response(200, json={"ok": True, "result": {"message_id": mid}})  # noqa: E731
 ERR = lambda code, desc, **extra: httpx.Response(  # noqa: E731
     code, json={"ok": False, "error_code": code, "description": desc, **extra}
